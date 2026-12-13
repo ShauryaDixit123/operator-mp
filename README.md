@@ -49,7 +49,7 @@ and hours with no trips yet count as 0 when picking the low demand hour.
 
 See [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for the full pipeline: each stage, the function that runs it, and the SQL.
 
-Formulas: [docs/FORMULAS.md](docs/FORMULAS.md). Accuracy on past data: [docs/BACKTEST.md](docs/BACKTEST.md). Run `./bin/trip-insights -backtest` (add `-no-holidays` to skip holidays) or `go test ./internal/api/` from `backend/`.
+Full setup guide: [docs/SETUP.md](docs/SETUP.md). Formulas: [docs/FORMULAS.md](docs/FORMULAS.md). Accuracy on past data: [docs/BACKTEST.md](docs/BACKTEST.md). Run `./bin/trip-insights -backtest` (add `-no-holidays` to skip holidays) or `go test ./internal/api/` from `backend/`.
 
 ## Day-wise insights (stored)
 

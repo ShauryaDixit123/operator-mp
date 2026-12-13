@@ -11,6 +11,9 @@ Notation:
 
 Worked numbers use **Hyde Park (area 41), Friday 15:00**, taken from the live API.
 
+Section 9 compares these formulas with a regression on past data.
+To set the system up, see [SETUP.md](SETUP.md).
+
 ---
 
 ## 1. Per trip → hourly totals (`area_hourly_insights`)
@@ -260,3 +263,108 @@ words:  |(index − 1) × 100| < 3 → "about the same as", otherwise "N% above 
 | moveMinDemand | 1.2 | move |
 | nearbyKM | 5 km | move |
 | weather up / down | ≥ 1.05 / ≤ 0.95 | weather change |
+
+---
+
+## 9. Are the formulas right? Formula vs regression on past data
+
+Full report: [BACKTEST.md](BACKTEST.md) (findings) and [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) (raw output).
+Code: `backend/internal/api/backtest.go`.
+
+### 9.1 How the test works (walk-forward replay)
+
+For every test date **D** (2018-11-29 → 2018-12-30, 31 days, 56,928 area-hours):
+
+```
+1. inputs(D)     = weekday-hour tables rebuilt from dates < D only      (no lookahead)
+2. prediction(D) = analyze(inputs(D))                                    (same production code)
+3. actual(D)     = the same rule applied to the trips recorded on D
+4. error         = compare prediction(D) with actual(D)
+```
+
+Dates with under half a median day's trips are skipped (2018-12-25, 2018-12-31).
+
+### 9.2 Error measures
+
+For predictions `pᵢ` and actual values `yᵢ` over `n` cells:
+
+```
+MAE   = Σ |pᵢ − yᵢ| ÷ n                       average miss, in trips
+RMSE  = √( Σ (pᵢ − yᵢ)² ÷ n )                  punishes big misses more
+WAPE  = Σ |pᵢ − yᵢ| ÷ Σ yᵢ                     miss as a % of all trips
+Bias  = (Σ pᵢ − Σ yᵢ) ÷ Σ yᵢ                   + = over-predicts, − = under-predicts
+
+Noise floor = Σ E|Xᵢ − pᵢ| ÷ n,  Xᵢ ~ Poisson(pᵢ)
+```
+
+The noise floor is the error you would still get if the formula were *exactly* right,
+because trips arrive randomly. No method can reliably beat it.
+
+```
+Precision = flagged and really happened ÷ flagged         "when it says surge, is it right?"
+Recall    = flagged and really happened ÷ really happened  "how many real surges did it catch?"
+Base rate = really happened ÷ all cells                    what random guessing would score
+Lift      = precision ÷ base rate
+```
+
+### 9.3 The regression it was compared with
+
+An ordinary least-squares (OLS) model, refitted every test day on the 28 days before it:
+
+```
+trips(a, d, h) = β₀ + β₁ · formula_expected(a, w, h)
+                    + β₂ · trips(a, d − 7, h)                (same slot last week)
+                    + β₃ · mean(trips(a, d − 7 … d − 1, h))   (last-7-days mean at this hour)
+
+β = (XᵀX + λI)⁻¹ Xᵀy,   λ = 1e-6 × n   (tiny ridge, only for numerical stability)
+```
+
+Last fit on this data:
+
+```
+trips = 0.011 + 0.730 × formula − 0.013 × last week + 0.237 × last-7-days mean
+```
+
+The model gives the formula ~73% of the weight: it mostly copies it, nudged toward recent levels.
+
+### 9.4 Results
+
+| Insight | Formula | Regression | Other reference |
+|---|---|---|---|
+| Expected trips per area-hour (MAE) | **0.92** trips (WAPE 49.2%, bias +2.2%) | 0.93 (50.1%, −1.7%) | Last week 1.10 (59.1%); noise floor 0.72 (38.6%) |
+| Trips per area-day (WAPE) | **18.9%** | 19.7% | |
+| Trips per city-hour (WAPE) | **16.1%** | 18.4% | |
+| Surge: precision exact hour / any of next 3 h | 50.3% / 66.5% | 53.7% / 69.5% | Base rate 6.2%; ceiling 67.0% |
+| Surge: recall | **42.9%** | 36.1% | |
+| Surge: trips actually rose | 77.2% | 78.9% | |
+| Surge size ("up by X%") | median predicted +76% vs actual +64% | — | mean gap 132 points |
+| Fare action accuracy | 63.7% | — | ceiling 72.2% |
+| "Increase" followed by above-normal demand | 68.9% | — | |
+| Earnings index above/below city agreement | 74.2% (MAE 0.17) | — | "above city" claims held 78.2% |
+| Move drivers: demand really ≥ 1.2× | 55.8% | — | base rate 43.7% (lift 1.28×) |
+| Move drivers: fare + tip really ≥ city | 70.4% | — | |
+| Weather index | not testable | — | all synced months are "cold" |
+
+"Ceiling" = the score the rule would get if expected trips were exact, using simulated Poisson days.
+Leaving holidays out (`-no-holidays`) changes every figure by under 2 points.
+
+**Error vs data density** (replaying with a random share of the synced trips):
+
+| Share of trips | 25% | 50% | 100% |
+|---|---|---|---|
+| Formula WAPE | 80% | 62% | 49% |
+| Noise floor | 68% | 52% | 39% |
+| Surge precision | 48% | 50% | 50% |
+| Fare accuracy | 57% | 62% | 64% |
+
+### 9.5 Verdict
+
+- **The formula is not wrong.** It is nearly unbiased (+2%), beats "same slot last week",
+  and sits ~10 WAPE points above the noise floor at every density. Most of its error is randomness
+  from thin data (~1.86 trips per area-hour), which shrinks as more trips sync into the same days.
+- **Regression can be applied but does not help yet.** It ties on area-hours, loses when
+  added up, and its better surge precision comes only from flagging fewer surges (lower recall).
+- **Switch to regression when** the data has things the weekday-hour average cannot capture:
+  several seasons or real weather, holidays and month-to-month trends. Use a Poisson regression
+  (trip counts), and score it with the same backtest before changing production.
+- **Weakest rule: move drivers** (lift 1.28×). Its volume check (≥ 2 expected trips) is low for data this thin.
