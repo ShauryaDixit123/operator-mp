@@ -1,0 +1,467 @@
+{
+ "source": "City of Chicago Boundaries - Community Areas (igwz-8jzy); centroid of outer polygon rings",
+ "areas": [
+  {
+   "area": 1,
+   "name": "Rogers Park",
+   "lat": 42.009624,
+   "lon": -87.670168
+  },
+  {
+   "area": 2,
+   "name": "West Ridge",
+   "lat": 42.001572,
+   "lon": -87.695013
+  },
+  {
+   "area": 3,
+   "name": "Uptown",
+   "lat": 41.965812,
+   "lon": -87.655879
+  },
+  {
+   "area": 4,
+   "name": "Lincoln Square",
+   "lat": 41.975171,
+   "lon": -87.687515
+  },
+  {
+   "area": 5,
+   "name": "North Center",
+   "lat": 41.947792,
+   "lon": -87.683835
+  },
+  {
+   "area": 6,
+   "name": "Lake View",
+   "lat": 41.944227,
+   "lon": -87.655999
+  },
+  {
+   "area": 7,
+   "name": "Lincoln Park",
+   "lat": 41.922686,
+   "lon": -87.64949
+  },
+  {
+   "area": 8,
+   "name": "Near North Side",
+   "lat": 41.899602,
+   "lon": -87.633309
+  },
+  {
+   "area": 9,
+   "name": "Edison Park",
+   "lat": 42.007613,
+   "lon": -87.813781
+  },
+  {
+   "area": 10,
+   "name": "Norwood Park",
+   "lat": 41.985015,
+   "lon": -87.804531
+  },
+  {
+   "area": 11,
+   "name": "Jefferson Park",
+   "lat": 41.97883,
+   "lon": -87.771167
+  },
+  {
+   "area": 12,
+   "name": "Forest Glen",
+   "lat": 41.993931,
+   "lon": -87.758356
+  },
+  {
+   "area": 13,
+   "name": "North Park",
+   "lat": 41.983636,
+   "lon": -87.723583
+  },
+  {
+   "area": 14,
+   "name": "Albany Park",
+   "lat": 41.968069,
+   "lon": -87.72156
+  },
+  {
+   "area": 15,
+   "name": "Portage Park",
+   "lat": 41.954028,
+   "lon": -87.7634
+  },
+  {
+   "area": 16,
+   "name": "Irving Park",
+   "lat": 41.953582,
+   "lon": -87.723452
+  },
+  {
+   "area": 17,
+   "name": "Dunning",
+   "lat": 41.946511,
+   "lon": -87.80602
+  },
+  {
+   "area": 18,
+   "name": "Montclare",
+   "lat": 41.929298,
+   "lon": -87.798033
+  },
+  {
+   "area": 19,
+   "name": "Belmont Cragin",
+   "lat": 41.927261,
+   "lon": -87.765502
+  },
+  {
+   "area": 20,
+   "name": "Hermosa",
+   "lat": 41.924348,
+   "lon": -87.73474
+  },
+  {
+   "area": 21,
+   "name": "Avondale",
+   "lat": 41.938666,
+   "lon": -87.711211
+  },
+  {
+   "area": 22,
+   "name": "Logan Square",
+   "lat": 41.92276,
+   "lon": -87.699156
+  },
+  {
+   "area": 23,
+   "name": "Humboldt Park",
+   "lat": 41.90007,
+   "lon": -87.720919
+  },
+  {
+   "area": 24,
+   "name": "West Town",
+   "lat": 41.901207,
+   "lon": -87.676357
+  },
+  {
+   "area": 25,
+   "name": "Austin",
+   "lat": 41.894101,
+   "lon": -87.763112
+  },
+  {
+   "area": 26,
+   "name": "West Garfield Park",
+   "lat": 41.878595,
+   "lon": -87.730232
+  },
+  {
+   "area": 27,
+   "name": "East Garfield Park",
+   "lat": 41.878915,
+   "lon": -87.705897
+  },
+  {
+   "area": 28,
+   "name": "Near West Side",
+   "lat": 41.874005,
+   "lon": -87.663518
+  },
+  {
+   "area": 29,
+   "name": "North Lawndale",
+   "lat": 41.86019,
+   "lon": -87.717219
+  },
+  {
+   "area": 30,
+   "name": "South Lawndale",
+   "lat": 41.839087,
+   "lon": -87.714002
+  },
+  {
+   "area": 31,
+   "name": "Lower West Side",
+   "lat": 41.850266,
+   "lon": -87.667568
+  },
+  {
+   "area": 32,
+   "name": "Loop",
+   "lat": 41.878866,
+   "lon": -87.625192
+  },
+  {
+   "area": 33,
+   "name": "Near South Side",
+   "lat": 41.857184,
+   "lon": -87.620335
+  },
+  {
+   "area": 34,
+   "name": "Armour Square",
+   "lat": 41.842077,
+   "lon": -87.633974
+  },
+  {
+   "area": 35,
+   "name": "Douglas",
+   "lat": 41.835118,
+   "lon": -87.618678
+  },
+  {
+   "area": 36,
+   "name": "Oakland",
+   "lat": 41.82375,
+   "lon": -87.603216
+  },
+  {
+   "area": 37,
+   "name": "Fuller Park",
+   "lat": 41.809086,
+   "lon": -87.632425
+  },
+  {
+   "area": 38,
+   "name": "Grand Boulevard",
+   "lat": 41.812949,
+   "lon": -87.61786
+  },
+  {
+   "area": 39,
+   "name": "Kenwood",
+   "lat": 41.808916,
+   "lon": -87.596183
+  },
+  {
+   "area": 40,
+   "name": "Washington Park",
+   "lat": 41.792358,
+   "lon": -87.617931
+  },
+  {
+   "area": 41,
+   "name": "Hyde Park",
+   "lat": 41.79409,
+   "lon": -87.592311
+  },
+  {
+   "area": 42,
+   "name": "Woodlawn",
+   "lat": 41.778876,
+   "lon": -87.594925
+  },
+  {
+   "area": 43,
+   "name": "South Shore",
+   "lat": 41.761578,
+   "lon": -87.572783
+  },
+  {
+   "area": 44,
+   "name": "Chatham",
+   "lat": 41.740206,
+   "lon": -87.61597
+  },
+  {
+   "area": 45,
+   "name": "Avalon Park",
+   "lat": 41.7442,
+   "lon": -87.586349
+  },
+  {
+   "area": 46,
+   "name": "South Chicago",
+   "lat": 41.741243,
+   "lon": -87.551429
+  },
+  {
+   "area": 47,
+   "name": "Burnside",
+   "lat": 41.728182,
+   "lon": -87.596476
+  },
+  {
+   "area": 48,
+   "name": "Calumet Heights",
+   "lat": 41.729676,
+   "lon": -87.572718
+  },
+  {
+   "area": 49,
+   "name": "Roseland",
+   "lat": 41.70659,
+   "lon": -87.623366
+  },
+  {
+   "area": 50,
+   "name": "Pullman",
+   "lat": 41.706127,
+   "lon": -87.598255
+  },
+  {
+   "area": 51,
+   "name": "South Deering",
+   "lat": 41.690637,
+   "lon": -87.570057
+  },
+  {
+   "area": 52,
+   "name": "East Side",
+   "lat": 41.707314,
+   "lon": -87.534902
+  },
+  {
+   "area": 53,
+   "name": "West Pullman",
+   "lat": 41.67382,
+   "lon": -87.63574
+  },
+  {
+   "area": 54,
+   "name": "Riverdale",
+   "lat": 41.660137,
+   "lon": -87.602849
+  },
+  {
+   "area": 55,
+   "name": "Hegewisch",
+   "lat": 41.660535,
+   "lon": -87.546575
+  },
+  {
+   "area": 56,
+   "name": "Garfield Ridge",
+   "lat": 41.796186,
+   "lon": -87.76424
+  },
+  {
+   "area": 57,
+   "name": "Archer Heights",
+   "lat": 41.81088,
+   "lon": -87.726363
+  },
+  {
+   "area": 58,
+   "name": "Brighton Park",
+   "lat": 41.817367,
+   "lon": -87.698861
+  },
+  {
+   "area": 59,
+   "name": "McKinley Park",
+   "lat": 41.829922,
+   "lon": -87.672503
+  },
+  {
+   "area": 60,
+   "name": "Bridgeport",
+   "lat": 41.836151,
+   "lon": -87.648788
+  },
+  {
+   "area": 61,
+   "name": "New City",
+   "lat": 41.809019,
+   "lon": -87.659167
+  },
+  {
+   "area": 62,
+   "name": "West Elsdon",
+   "lat": 41.792982,
+   "lon": -87.724208
+  },
+  {
+   "area": 63,
+   "name": "Gage Park",
+   "lat": 41.795431,
+   "lon": -87.696435
+  },
+  {
+   "area": 64,
+   "name": "Clearing",
+   "lat": 41.779581,
+   "lon": -87.768511
+  },
+  {
+   "area": 65,
+   "name": "West Lawn",
+   "lat": 41.769779,
+   "lon": -87.726929
+  },
+  {
+   "area": 66,
+   "name": "Chicago Lawn",
+   "lat": 41.771849,
+   "lon": -87.695666
+  },
+  {
+   "area": 67,
+   "name": "West Englewood",
+   "lat": 41.77593,
+   "lon": -87.666596
+  },
+  {
+   "area": 68,
+   "name": "Englewood",
+   "lat": 41.777198,
+   "lon": -87.642497
+  },
+  {
+   "area": 69,
+   "name": "Greater Grand Crossing",
+   "lat": 41.763247,
+   "lon": -87.616134
+  },
+  {
+   "area": 70,
+   "name": "Ashburn",
+   "lat": 41.745757,
+   "lon": -87.708365
+  },
+  {
+   "area": 71,
+   "name": "Auburn Gresham",
+   "lat": 41.744205,
+   "lon": -87.656307
+  },
+  {
+   "area": 72,
+   "name": "Beverly",
+   "lat": 41.71315,
+   "lon": -87.675075
+  },
+  {
+   "area": 73,
+   "name": "Washington Heights",
+   "lat": 41.717494,
+   "lon": -87.648896
+  },
+  {
+   "area": 74,
+   "name": "Mount Greenwood",
+   "lat": 41.69488,
+   "lon": -87.713192
+  },
+  {
+   "area": 75,
+   "name": "Morgan Park",
+   "lat": 41.68973,
+   "lon": -87.669054
+  },
+  {
+   "area": 76,
+   "name": "O'Hare",
+   "lat": 41.975684,
+   "lon": -87.893701
+  },
+  {
+   "area": 77,
+   "name": "Edgewater",
+   "lat": 41.986712,
+   "lon": -87.663416
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "city": "Chicago",
+  "note": "Assumed typical conditions per calendar month, used for all years of historical data and for 'today'. Edit freely; conditions are matched by name.",
+  "conditions": {
+    "cold":    { "label": "Cold / snow",   "description": "Freezing temperatures, snow and wind chill" },
+    "summer":  { "label": "Summer",        "description": "Warm, mostly dry days" },
+    "monsoon": { "label": "Monsoon / rain","description": "Hot and humid with frequent thunderstorms" },
+    "autumn":  { "label": "Autumn",        "description": "Cool, mild transition weather" }
+  },
+  "months": {
+    "1":  { "condition": "cold",    "avg_temp_c": -4.6 },
+    "2":  { "condition": "cold",    "avg_temp_c": -2.6 },
+    "3":  { "condition": "cold",    "avg_temp_c": 3.2 },
+    "4":  { "condition": "summer",  "avg_temp_c": 9.4 },
+    "5":  { "condition": "summer",  "avg_temp_c": 15.4 },
+    "6":  { "condition": "summer",  "avg_temp_c": 21.0 },
+    "7":  { "condition": "monsoon", "avg_temp_c": 23.8 },
+    "8":  { "condition": "monsoon", "avg_temp_c": 23.1 },
+    "9":  { "condition": "monsoon", "avg_temp_c": 19.2 },
+    "10": { "condition": "autumn",  "avg_temp_c": 12.3 },
+    "11": { "condition": "cold",    "avg_temp_c": 5.0 },
+    "12": { "condition": "cold",    "avg_temp_c": -1.3 }
+  }
+}
