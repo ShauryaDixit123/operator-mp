@@ -66,14 +66,14 @@ The sync job refreshes the rows a batch touches. On first start after upgrading 
 Both accept `?at=YYYY-MM-DDTHH:MM` (Chicago time) to plan ahead; default is now.
 All rules use past data for the same weekday and hour:
 
-| Insight | Rule |
-| --- | --- |
-| Demand index | expected trips this hour on this weekday ÷ the area's average trips per hour |
-| Weather index | area trips/day under today's weather condition ÷ area trips/day overall |
-| Fare change | `(demand index × weather index − 1) × 20`, rounded to 5%, clamped to −15%…+25%; hold under ±5% |
-| Upcoming surge | one of the next 3 hours expects ≥ 25% more trips than now, ≥ 1.2× a normal hour and ≥ 5 trips |
+| Insight                 | Rule                                                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Demand index            | expected trips this hour on this weekday ÷ the area's average trips per hour                                                                        |
+| Weather index           | area trips/day under today's weather condition ÷ area trips/day overall                                                                             |
+| Fare change             | `(demand index × weather index − 1) × 20`, rounded to 5%, clamped to −15%…+25%; hold under ±5%                                                      |
+| Upcoming surge          | one of the next 3 hours expects ≥ 25% more trips than now, ≥ 1.2× a normal hour and ≥ 5 trips                                                       |
 | Opportunity (this hour) | earnings index × demand index × weather index, where earnings index = area (avg fare + avg tip) ÷ city (avg fare + avg tip), same weekday, hour ± 1 |
-| Move drivers | opportunity ≥ 1.3, earnings index ≥ 1.05 and demand × weather ≥ 1.2 → ask drivers in areas within 5 km that score lower to move in |
+| Move drivers            | opportunity ≥ 1.3, earnings index ≥ 1.05 and demand × weather ≥ 1.2 → ask drivers in areas within 5 km that score lower to move in                  |
 
 Slots with fewer than 10 past trips or under 2 expected trips this hour are held rather than repriced.
 Thresholds are constants at the top of `backend/internal/api/operator.go`.
@@ -90,15 +90,23 @@ between centroids.
 
 ## API
 
-| Endpoint | Description |
-| --- | --- |
-| `GET /api/health` | API + DB status |
-| `GET /api/jobs?name=trips_sync` | recent runs and the next offset/limit |
-| `GET /api/areas` | areas that have insights |
-| `GET /api/insights/daily?area=8&from=2019-01-01&to=2019-12-31` | day-level insights |
-| `GET /api/insights/hourly?area=8&date=2019-01-01` | 24 hourly rows |
-| `GET /api/operator?at=` | recommendations for every area, most actionable first |
-| `GET /api/operator/areas/8?at=` | one area: insights, opportunity breakdown, typical-day hourly profile |
-| `GET /api/insights/weekdays?area=8` | the area's 7 stored day-wise rows |
-| `GET /api/weather/live` | live Chicago weather and next hours, mapped to conditions |
-| `GET /api/weather` | the month → weather condition table |
+| Endpoint                                                       | Description                                                           |
+| -------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `GET /api/health`                                              | API + DB status                                                       |
+| `GET /api/jobs?name=trips_sync`                                | recent runs and the next offset/limit                                 |
+| `GET /api/areas`                                               | areas that have insights                                              |
+| `GET /api/insights/daily?area=8&from=2019-01-01&to=2019-12-31` | day-level insights                                                    |
+| `GET /api/insights/hourly?area=8&date=2019-01-01`              | 24 hourly rows                                                        |
+| `GET /api/operator?at=`                                        | recommendations for every area, most actionable first                 |
+| `GET /api/operator/areas/8?at=`                                | one area: insights, opportunity breakdown, typical-day hourly profile |
+| `GET /api/insights/weekdays?area=8`                            | the area's 7 stored day-wise rows                                     |
+| `GET /api/weather/live`                                        | live Chicago weather and next hours, mapped to conditions             |
+| `GET /api/weather`                                             | the month → weather condition table                                   |
+
+## Screenshots
+
+![Chicago Rideshare Insights screenshot 1](./samples/Screenshot%202026-12-13%20at%2010.49.02%E2%80%AFPM.png)
+
+![Chicago Rideshare Insights screenshot 2](./samples/Screenshot%202026-12-13%20at%2010.49.34%E2%80%AFPM.png)
+
+![Chicago Rideshare Insights screenshot 3](./samples/Screenshot%202026-12-13%20at%2010.49.43%E2%80%AFPM.png)
